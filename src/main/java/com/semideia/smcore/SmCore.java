@@ -3,6 +3,7 @@ package com.semideia.smcore;
 import com.semideia.smcore.api.SmCoreAPI;
 import com.semideia.smcore.api.effect.SmEffectDefinition;
 import com.semideia.smcore.command.SmCoreCommands;
+import com.semideia.smcore.network.SmVfxNetwork;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -14,11 +15,12 @@ import org.slf4j.LoggerFactory;
 @Mod(SmCore.MOD_ID)
 public final class SmCore {
     public static final String MOD_ID = "smcore";
-    public static final String VERSION = "0.1.0";
+    public static final String VERSION = "0.2.0";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     public SmCore(IEventBus modEventBus) {
         registerBuiltinEffects();
+        modEventBus.addListener(SmVfxNetwork::register);
         NeoForge.EVENT_BUS.addListener(SmCore::onServerTick);
         NeoForge.EVENT_BUS.addListener(SmCoreCommands::register);
         LOGGER.info("SmCore {} initialized. Registered effect definitions: {}",

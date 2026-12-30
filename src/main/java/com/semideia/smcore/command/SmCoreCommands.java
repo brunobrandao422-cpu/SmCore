@@ -27,9 +27,24 @@ public final class SmCoreCommands {
                         var instanceId = SmCoreAPI.effects().play(effectId);
                         SmDemoEffects.spawnRuneRing(player.serverLevel(), player.position().add(0.0, 0.15, 0.0), 3.0, 64);
                         context.getSource().sendSuccess(
-                                () -> Component.literal("SmCore demo rune ring spawned. Runtime ID: " + instanceId), false);
+                                () -> Component.literal("SmCore particle demo spawned. Runtime ID: " + instanceId), false);
                         return 1;
                     } catch (IllegalStateException exception) {
+                        context.getSource().sendFailure(Component.literal(exception.getMessage()));
+                        return 0;
+                    }
+                }))
+                .then(Commands.literal("vfx").executes(context -> {
+                    var player = context.getSource().getPlayerOrException();
+                    try {
+                        SmCoreAPI.vfx().playRing(
+                                player.serverLevel(),
+                                player.position().add(0.0, 0.08, 0.0),
+                                3.4F, 50, 0xFF4CFFB8, 72, 64.0);
+                        context.getSource().sendSuccess(
+                                () -> Component.literal("SmCore 0.2.0 custom VFX ring sent to nearby clients."), false);
+                        return 1;
+                    } catch (IllegalArgumentException exception) {
                         context.getSource().sendFailure(Component.literal(exception.getMessage()));
                         return 0;
                     }

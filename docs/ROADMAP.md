@@ -1,6 +1,6 @@
 # SmCore roadmap
 
-## 0.1.0 — Foundation (current)
+## 0.1.0 — Foundation (tested by user)
 - [x] NeoForge bootstrap and generated metadata
 - [x] Public API entry point
 - [x] Immutable effect definitions
@@ -9,15 +9,17 @@
 - [x] Server-safe three-layer visual demo
 - [x] `/smcore status` and `/smcore demo`
 - [x] GitHub Actions build workflow
-- [ ] Build verified on JDK 21 / Gradle 8.14.3
-- [ ] Client and dedicated-server smoke tests
-- [ ] Multiplayer visual test
+- [x] Build and in-game command smoke test
 
-## 0.2.0 — Client/render foundation
-- [ ] Client-only render subsystem
-- [ ] Server-to-client visual event protocol
-- [ ] Render-stage integration
-- [ ] Debug overlay and render diagnostics
+## 0.2.0 — Client/render foundation (implementation in progress)
+- [x] Client-only render subsystem
+- [x] Server-to-client visual event protocol
+- [x] Render-stage integration
+- [x] Public VFX API and `/smcore vfx` test command
+- [ ] GitHub Actions build verified
+- [ ] Client smoke test of custom geometry
+- [ ] Dedicated-server startup test
+- [ ] Multiplayer visual test
 
 ## 0.3.0 — Geometry and VFX
 - [ ] Reusable mesh and primitive builders
